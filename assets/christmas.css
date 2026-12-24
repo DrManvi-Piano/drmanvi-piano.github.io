@@ -1,0 +1,863 @@
+/* ==========================================================================
+   Piano Beats with Dr. Manvi — Christmas Holiday Edition
+   Scoped cleanly to .theme-christmas so switching themes restores the
+   original look immediately, and turning off seasonal styling is effortless.
+   ========================================================================== */
+
+/* Hide holiday-only decorative elements when another colour theme is active */
+.holiday-ribbon,
+.holiday-garland,
+.holiday-bough,
+.holiday-sparkles,
+.brand-holly,
+.portrait-holly,
+.holiday-footer-note {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   1. Festive Concert-Hall Color Tokens
+   -------------------------------------------------------------------------- */
+.theme-christmas {
+  --navy: #143b2c;
+  --navy-deep: #091f16;
+  --navy-mid: #1c4e3b;
+  --navy-hover: #25614a;
+  --ivory: #fbf7ef;
+  --paper: #fffdf8;
+  --coral: #b82331;
+  --coral-dark: #911722;
+  --gold: #cfa349;
+  --gold-light: #f0d794;
+  --gold-pale: #faf0d4;
+  --ink: #162c23;
+  --muted: #586961;
+  --line: #dfd5c2;
+  --soft-section: #f3ece0;
+  --soft-icon: #f8e5e6;
+  --hero-start: #184433;
+  --path-children: #a51e2b;
+  --path-abrsm: #184a37;
+  --path-adults: #5b2333;
+}
+
+body.is-christmas {
+  background: #fbf7ef;
+}
+
+/* --------------------------------------------------------------------------
+   2. Top Holiday Greeting Ribbon (scrolls cleanly above sticky header)
+   -------------------------------------------------------------------------- */
+.theme-christmas .holiday-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px clamp(18px, 5vw, 80px);
+  background: linear-gradient(90deg, #0b2319 0%, #164030 50%, #0b2319 100%);
+  border-bottom: 1px solid rgba(240, 215, 148, 0.32);
+  color: #f9f2e2;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 35;
+}
+
+.theme-christmas .holiday-ribbon-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.theme-christmas .holiday-ribbon-copy strong {
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.theme-christmas .holiday-ribbon-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.theme-christmas .snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 215, 148, 0.42);
+  background: rgba(255, 253, 248, 0.08);
+  color: var(--gold-pale);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.theme-christmas .snow-toggle:hover,
+.theme-christmas .snow-toggle:focus-visible {
+  background: rgba(240, 215, 148, 0.18);
+  border-color: var(--gold-light);
+  color: #fff;
+  outline: none;
+}
+
+.theme-christmas .snow-toggle[aria-pressed="false"] {
+  opacity: 0.72;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Header & Festive Brand Touch
+   -------------------------------------------------------------------------- */
+.theme-christmas .site-header {
+  border-bottom: 1px solid rgba(207, 163, 73, 0.28);
+  box-shadow: 0 6px 24px rgba(10, 31, 22, 0.05);
+}
+
+.theme-christmas .brand {
+  position: relative;
+}
+
+.theme-christmas .brand-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.theme-christmas .brand-holly {
+  display: block;
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(9, 31, 22, 0.35));
+}
+
+.theme-christmas .logo-base {
+  fill: var(--navy);
+  stroke: var(--gold);
+  stroke-width: 2.2px;
+}
+
+.theme-christmas .logo-accent {
+  stroke: var(--gold-light);
+}
+
+.theme-christmas .brand small {
+  color: var(--coral-dark);
+}
+
+.theme-christmas nav a {
+  color: #2f463c;
+}
+
+.theme-christmas nav a:hover,
+.theme-christmas nav a:focus-visible {
+  color: var(--coral-dark);
+}
+
+.theme-christmas .theme-picker {
+  border-color: rgba(207, 163, 73, 0.45);
+  box-shadow: 0 2px 10px rgba(20, 59, 44, 0.05);
+}
+
+.theme-christmas .button {
+  background: linear-gradient(135deg, #c22837 0%, #9b1a26 100%);
+  box-shadow: 0 8px 20px rgba(145, 23, 34, 0.22);
+}
+
+.theme-christmas .button:hover,
+.theme-christmas .button:focus-visible {
+  background: linear-gradient(135deg, #a71e2b 0%, #7d121c 100%);
+  box-shadow: 0 12px 26px rgba(145, 23, 34, 0.34);
+}
+
+.theme-christmas .button-outline {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.theme-christmas .button-outline:hover,
+.theme-christmas .button-outline:focus-visible {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(20, 59, 44, 0.22);
+}
+
+.theme-christmas .button-light {
+  background: var(--paper);
+  color: var(--navy);
+  border: 1px solid rgba(240, 215, 148, 0.65);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+}
+
+.theme-christmas .button-light:hover,
+.theme-christmas .button-light:focus-visible {
+  background: #fff;
+  color: var(--coral-dark);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.theme-christmas .button-dark-outline {
+  background: transparent;
+  border: 1px solid rgba(240, 215, 148, 0.62);
+  color: #fff;
+  box-shadow: none;
+}
+
+.theme-christmas .button-dark-outline:hover,
+.theme-christmas .button-dark-outline:focus-visible {
+  background: rgba(240, 215, 148, 0.14);
+  border-color: var(--gold-light);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Section — Fairy-Light Garland & Candlelit Recital Stage
+   -------------------------------------------------------------------------- */
+.theme-christmas .hero {
+  position: relative;
+  min-height: calc(100svh - 126px);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(207, 163, 73, 0.12), transparent 38%),
+    var(--ivory);
+}
+
+/* Delicate SVG fairy-light garland gracefully draped across the top of hero */
+.theme-christmas .holiday-garland {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.theme-christmas .holiday-garland svg {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.theme-christmas .garland-wire {
+  fill: none;
+  stroke: rgba(207, 163, 73, 0.48);
+  stroke-width: 1.5;
+}
+
+.theme-christmas .garland-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: festiveTwinkle 3.8s ease-in-out infinite;
+}
+
+.theme-christmas .garland-bulb.bulb-gold {
+  fill: #e7bc5d;
+  filter: drop-shadow(0 0 5px rgba(240, 200, 105, 0.9));
+}
+
+.theme-christmas .garland-bulb.bulb-crimson {
+  fill: #cc2b3a;
+  filter: drop-shadow(0 0 4px rgba(204, 43, 58, 0.72));
+}
+
+.theme-christmas .garland-bulb.bulb-warm {
+  fill: #fff3cb;
+  filter: drop-shadow(0 0 6px rgba(255, 240, 185, 0.95));
+}
+
+.theme-christmas .garland-bulb:nth-of-type(2n) {
+  animation-delay: 0.9s;
+  animation-duration: 4.4s;
+}
+
+.theme-christmas .garland-bulb:nth-of-type(3n) {
+  animation-delay: 1.8s;
+  animation-duration: 3.3s;
+}
+
+.theme-christmas .garland-bulb:nth-of-type(5n) {
+  animation-delay: 2.5s;
+}
+
+.theme-christmas .hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 56px clamp(34px, 5.5vw, 90px) 60px;
+}
+
+.theme-christmas .hero-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--coral-dark);
+}
+
+.theme-christmas .hero-copy .eyebrow::before {
+  content: "✦";
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.theme-christmas .hero-actions {
+  margin-top: 26px;
+}
+
+.theme-christmas .trust-row {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top-color: rgba(207, 163, 73, 0.36);
+}
+
+.theme-christmas .trust-row span::before {
+  background: transparent;
+  content: "✦";
+  width: auto;
+  height: auto;
+  color: var(--gold);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Right Hero Visual Stage */
+.theme-christmas .hero-art {
+  min-height: 610px;
+  background:
+    radial-gradient(circle at 78% 16%, rgba(240, 215, 148, 0.25), transparent 32%),
+    radial-gradient(circle at 18% 82%, rgba(184, 35, 49, 0.22), transparent 38%),
+    radial-gradient(circle at 52% 48%, rgba(207, 163, 73, 0.14), transparent 52%),
+    linear-gradient(150deg, #1b4b38 0%, #0d2b1f 58%, #071911 100%);
+}
+
+.theme-christmas .hero-art::before {
+  border-color: rgba(240, 215, 148, 0.16);
+}
+
+.theme-christmas .sun-glow {
+  background: radial-gradient(circle, rgba(240, 215, 148, 0.32) 0%, rgba(207, 163, 73, 0.08) 55%, transparent 72%);
+  width: 420px;
+  height: 420px;
+}
+
+.theme-christmas .music-note {
+  color: rgba(240, 215, 148, 0.42);
+  text-shadow: 0 0 18px rgba(240, 215, 148, 0.35);
+}
+
+.theme-christmas .piano-image {
+  border-radius: 16px;
+  border: 1px solid rgba(240, 215, 148, 0.34);
+  filter: drop-shadow(0 30px 36px rgba(0, 0, 0, 0.56));
+}
+
+.theme-christmas .key-count {
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid rgba(207, 163, 73, 0.55);
+  color: var(--navy);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+}
+
+.theme-christmas .art-card {
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid rgba(207, 163, 73, 0.48);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.theme-christmas .art-card-top {
+  top: 13%;
+}
+
+.theme-christmas .art-card-bottom {
+  bottom: 10%;
+}
+
+.theme-christmas .progress-icon {
+  color: #143b2c;
+  background: #e3f0e8;
+}
+
+/* Tasteful SVG Evergreen & Holly Corner Flourishes on Hero Art */
+.theme-christmas .holiday-bough {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.theme-christmas .bough-top-right {
+  top: -6px;
+  right: -8px;
+  width: 190px;
+  height: 155px;
+}
+
+.theme-christmas .bough-bottom-left {
+  bottom: -10px;
+  left: -10px;
+  width: 175px;
+  height: 145px;
+  transform: rotate(180deg);
+}
+
+/* Soft twinkling 4-point starlight sparkles in Hero Art */
+.theme-christmas .holiday-sparkles {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.theme-christmas .sparkle-star {
+  position: absolute;
+  color: var(--gold-light);
+  opacity: 0.65;
+  animation: starPulse 4.2s ease-in-out infinite;
+}
+
+.theme-christmas .sparkle-1 { top: 10%; left: 16%; font-size: 16px; animation-delay: 0s; }
+.theme-christmas .sparkle-2 { top: 26%; right: 20%; font-size: 12px; animation-delay: 1.2s; }
+.theme-christmas .sparkle-3 { bottom: 26%; left: 10%; font-size: 14px; animation-delay: 2.1s; }
+.theme-christmas .sparkle-4 { bottom: 10%; right: 22%; font-size: 11px; animation-delay: 0.7s; }
+.theme-christmas .sparkle-5 { top: 44%; right: 8%; font-size: 15px; animation-delay: 2.9s; }
+
+/* --------------------------------------------------------------------------
+   5. Proof Strip & Section Refinements
+   -------------------------------------------------------------------------- */
+.theme-christmas .proof-strip {
+  background: linear-gradient(180deg, #fffdf8 0%, #faf4e8 100%);
+  border-top: 1px solid rgba(207, 163, 73, 0.34);
+  border-bottom: 1px solid rgba(207, 163, 73, 0.34);
+}
+
+.theme-christmas .proof-strip p {
+  color: var(--muted);
+}
+
+.theme-christmas .proof-strip span {
+  color: var(--navy);
+}
+
+.theme-christmas .proof-strip i {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* Why Section */
+.theme-christmas .why-section {
+  background: var(--paper);
+}
+
+.theme-christmas .feature-grid article {
+  border-color: rgba(207, 163, 73, 0.34);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-christmas .feature-grid article::after {
+  content: "✦";
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: rgba(207, 163, 73, 0.55);
+  font-size: 13px;
+}
+
+.theme-christmas .feature-grid article:hover {
+  border-color: rgba(207, 163, 73, 0.72);
+  box-shadow: 0 18px 36px rgba(20, 59, 44, 0.08);
+}
+
+.theme-christmas .feature-number {
+  color: var(--coral-dark);
+  font-weight: 700;
+}
+
+/* Paths Section — Deep Evergreen Concert Backdrop */
+.theme-christmas .paths-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240, 215, 148, 0.12), transparent 34%),
+    radial-gradient(circle at 88% 82%, rgba(184, 35, 49, 0.14), transparent 36%),
+    linear-gradient(165deg, #16402f 0%, #0d2a1f 100%);
+  border-top: 1px solid rgba(240, 215, 148, 0.22);
+  border-bottom: 1px solid rgba(240, 215, 148, 0.22);
+}
+
+.theme-christmas .section-heading.light .eyebrow {
+  color: var(--gold-light);
+}
+
+.theme-christmas .section-heading.light > p {
+  opacity: 0.82;
+}
+
+.theme-christmas .path-card {
+  border: 1px solid rgba(240, 215, 148, 0.26);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.theme-christmas .path-card.path-children {
+  background: linear-gradient(160deg, #b52433 0%, #8b1622 100%);
+  border-color: rgba(240, 215, 148, 0.44);
+}
+
+.theme-christmas .path-card.path-abrsm {
+  background: linear-gradient(160deg, #1d5640 0%, #123a2b 100%);
+}
+
+.theme-christmas .path-card.path-adults {
+  background: linear-gradient(160deg, #6a283b 0%, #4a1927 100%);
+}
+
+.theme-christmas .path-card a {
+  border-top-color: rgba(240, 215, 148, 0.28);
+  color: var(--gold-pale);
+}
+
+.theme-christmas .path-card a:hover {
+  color: #fff;
+}
+
+/* Method Section */
+.theme-christmas .method-section {
+  background: var(--soft-section);
+}
+
+.theme-christmas .method-visual {
+  background:
+    radial-gradient(circle, #fffaf0 0 21%, transparent 21.5%),
+    radial-gradient(circle, rgba(207, 163, 73, 0.14) 0 47%, transparent 47.5%);
+}
+
+.theme-christmas .method-ring {
+  border-color: rgba(207, 163, 73, 0.42);
+}
+
+.theme-christmas .orbit-label {
+  background: var(--navy);
+  border-color: var(--soft-section);
+  box-shadow: 0 0 0 1.5px rgba(207, 163, 73, 0.5);
+}
+
+.theme-christmas .steps li {
+  border-top-color: rgba(207, 163, 73, 0.36);
+}
+
+/* ABRSM Section */
+.theme-christmas .result-pills span {
+  border-color: rgba(207, 163, 73, 0.48);
+  background: #fdf9f0;
+  color: var(--navy);
+}
+
+.theme-christmas .result-card {
+  box-shadow: 22px 22px #e6dac2;
+  border: 1px solid rgba(207, 163, 73, 0.35);
+}
+
+.theme-christmas .result-seal {
+  background: linear-gradient(145deg, #c12534, #8f1622);
+  border: 6px solid rgba(240, 215, 148, 0.88);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+}
+
+.theme-christmas .result-note p:nth-child(2) {
+  color: var(--gold-light);
+}
+
+/* Song Notes Section */
+.theme-christmas .song-notes-section {
+  background:
+    radial-gradient(circle at 86% 6%, rgba(207, 163, 73, 0.16), transparent 28%),
+    var(--paper);
+}
+
+.theme-christmas .notes-empty {
+  border: 1px dashed rgba(207, 163, 73, 0.6);
+  background: linear-gradient(180deg, #faf5ea 0%, #f3ece0 100%);
+}
+
+.theme-christmas .notes-empty > span {
+  color: var(--coral);
+  text-shadow: 0 4px 16px rgba(207, 163, 73, 0.32);
+}
+
+/* Stories & Parent Reviews */
+.theme-christmas .story-card {
+  border: 1px solid rgba(207, 163, 73, 0.24);
+}
+
+.theme-christmas .parent-review-card {
+  border-color: rgba(207, 163, 73, 0.32);
+  position: relative;
+}
+
+.theme-christmas .parent-review-card:hover {
+  border-color: var(--gold);
+}
+
+.theme-christmas .facebook-review-mark {
+  background: var(--navy);
+  box-shadow: 0 0 0 2px rgba(207, 163, 73, 0.35);
+}
+
+/* About Section — Evergreen Arch with Holly Crest */
+.theme-christmas .portrait-frame {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(240, 215, 148, 0.16), transparent 44%),
+    linear-gradient(145deg, #1b4b38 0%, #0b241a 100%);
+  border: 1px solid rgba(207, 163, 73, 0.38);
+}
+
+.theme-christmas .portrait-frame::before,
+.theme-christmas .portrait-frame::after {
+  border-color: rgba(240, 215, 148, 0.2);
+}
+
+.theme-christmas .portrait-holly {
+  display: block;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 40px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+}
+
+.theme-christmas .portrait-logo small {
+  color: var(--gold-light);
+}
+
+.theme-christmas .experience-tag {
+  background: linear-gradient(145deg, #c12534, #901622);
+  border: 6px solid var(--paper);
+  box-shadow: 0 12px 28px rgba(145, 23, 34, 0.28), 0 0 0 1px rgba(207, 163, 73, 0.55);
+}
+
+/* Testimonial Section — Velvet Holiday Crimson */
+.theme-christmas .testimonial-section {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(240, 215, 148, 0.18), transparent 42%),
+    linear-gradient(160deg, #b62332 0%, #8c1622 65%, #73111b 100%);
+  border-top: 1px solid rgba(240, 215, 148, 0.32);
+  border-bottom: 1px solid rgba(240, 215, 148, 0.32);
+}
+
+.theme-christmas .testimonial-section .eyebrow {
+  color: var(--gold-light);
+}
+
+.theme-christmas .trust-metrics {
+  border-top-color: rgba(240, 215, 148, 0.36);
+}
+
+.theme-christmas .trust-metrics div {
+  border-right-color: rgba(240, 215, 148, 0.32);
+}
+
+/* FAQ Section */
+.theme-christmas .faq-list,
+.theme-christmas .faq-list details {
+  border-color: rgba(207, 163, 73, 0.34);
+}
+
+/* Final CTA — Candlelit Evergreen */
+.theme-christmas .final-cta {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(240, 215, 148, 0.2), transparent 34%),
+    radial-gradient(circle at 14% 86%, rgba(184, 35, 49, 0.18), transparent 36%),
+    linear-gradient(155deg, #174432 0%, #0b2319 100%);
+  border-top: 1px solid rgba(240, 215, 148, 0.28);
+}
+
+.theme-christmas .final-cta .eyebrow {
+  color: var(--gold-light);
+}
+
+.theme-christmas .final-cta p:not(.eyebrow) {
+  color: rgba(255, 250, 240, 0.8);
+}
+
+/* Footer — Midnight Pine with Gold Hairline */
+.theme-christmas footer {
+  background: #071912;
+  border-top: 2px solid rgba(207, 163, 73, 0.32);
+  color: rgba(255, 250, 240, 0.72);
+}
+
+.theme-christmas footer .brand small {
+  color: var(--gold-light);
+}
+
+.theme-christmas footer > small {
+  border-top-color: rgba(240, 215, 148, 0.16);
+}
+
+.theme-christmas .holiday-footer-note {
+  display: block;
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 4px 0 -8px;
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  max-width: none;
+}
+
+/* Mobile Floating CTA */
+.theme-christmas .mobile-contact {
+  background: linear-gradient(135deg, #c22837 0%, #941723 100%);
+  border-color: var(--gold-pale);
+}
+
+/* --------------------------------------------------------------------------
+   6. Subtle Snowfall Canvas Overlay
+   -------------------------------------------------------------------------- */
+.christmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.christmas-snow-canvas.is-active {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Keyframes & Responsive Polish
+   -------------------------------------------------------------------------- */
+@keyframes festiveTwinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.15);
+  }
+}
+
+@media (width <= 1020px) {
+  .theme-christmas .bough-top-right {
+    width: 150px;
+    height: 122px;
+  }
+
+  .theme-christmas .bough-bottom-left {
+    width: 140px;
+    height: 116px;
+  }
+}
+
+@media (width <= 680px) {
+  .theme-christmas .holiday-ribbon {
+    font-size: 11px;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+
+  .theme-christmas .holiday-garland {
+    height: 30px;
+  }
+
+  .theme-christmas .holiday-garland svg {
+    height: 30px;
+  }
+
+  .theme-christmas .hero-copy {
+    padding: 52px 22px 44px;
+  }
+
+  .theme-christmas .hero-art {
+    min-height: 440px;
+  }
+
+  .theme-christmas .art-card-top {
+    top: 6%;
+    left: 4%;
+    padding: 11px 14px;
+  }
+
+  .theme-christmas .art-card-bottom {
+    bottom: 6%;
+    right: 4%;
+    padding: 11px 14px;
+  }
+
+  .theme-christmas .bough-top-right {
+    width: 118px;
+    height: 96px;
+  }
+
+  .theme-christmas .bough-bottom-left {
+    width: 110px;
+    height: 90px;
+  }
+
+  .theme-christmas .brand-holly {
+    width: 20px;
+    height: 20px;
+    top: -6px;
+    right: -6px;
+  }
+
+  .theme-christmas .trust-metrics div {
+    border-right: 0;
+    border-bottom-color: rgba(240, 215, 148, 0.32);
+  }
+
+  .theme-christmas .holiday-footer-note {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-christmas .garland-bulb,
+  .theme-christmas .sparkle-star {
+    animation: none !important;
+    opacity: 0.85;
+  }
+
+  .christmas-snow-canvas {
+    display: none !important;
+  }
+}
