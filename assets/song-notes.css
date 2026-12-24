@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Song Notes — Bollywood Songs & Hollywood Songs Sections
+   Built on Piano Beats with Dr. Manvi design tokens so all colour themes
+   (Christmas, Original, Teal, Plum, Blue, Green, Concert) stay cohesive.
+   ========================================================================== */
+
+.song-notes-section .notes-filters {
+  flex-wrap: nowrap;
+  gap: 4px;
+  align-self: end;
+}
+
+.song-notes-section .notes-filters button {
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.song-notes-section .notes-filters button:hover:not(.active),
+.song-notes-section .notes-filters button:focus-visible {
+  color: var(--navy);
+  outline: none;
+}
+
+.song-notes-section .notes-filters button:focus-visible {
+  box-shadow: 0 0 0 2px var(--coral);
+}
+
+.song-notes-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.song-notes-categories.is-filtered {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.song-category-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(16, 44, 61, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .song-category-panel {
+    box-shadow: 0 18px 44px color-mix(in srgb, var(--navy) 8%, transparent);
+  }
+}
+
+.song-category-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 52px rgba(16, 44, 61, 0.1);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .song-category-panel:hover {
+    box-shadow: 0 24px 52px color-mix(in srgb, var(--navy) 12%, transparent);
+  }
+}
+
+.song-category-panel[hidden] {
+  display: none;
+}
+
+/* Header banner inside each category panel */
+.song-category-header {
+  position: relative;
+  padding: 32px 32px 26px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.song-category-panel--bollywood .song-category-header {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.16), transparent 42%),
+    linear-gradient(145deg, var(--coral-dark) 0%, var(--path-children) 55%, var(--navy) 100%);
+}
+
+.song-category-panel--hollywood .song-category-header {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14), transparent 42%),
+    linear-gradient(145deg, var(--navy-mid) 0%, var(--navy) 58%, var(--navy-deep) 100%);
+}
+
+.song-category-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.song-category-kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.song-category-motif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  color: #fff;
+  flex: none;
+}
+
+.song-category-header h3 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.song-category-header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 52ch;
+}
+
+/* Body of each category panel */
+.song-category-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px 32px;
+  background: var(--paper);
+}
+
+.song-category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.song-category-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--soft-section);
+  border: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Empty / ready-to-browse tray inside each section */
+.song-category-tray {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--soft-section);
+  border: 1px dashed var(--line);
+}
+
+.song-category-tray-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.song-category-tray-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--coral);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  flex: none;
+}
+
+.song-category-tray-copy strong {
+  display: block;
+  margin-bottom: 5px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.song-category-tray-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.song-category-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.song-category-actions .song-category-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+.song-category-actions .song-category-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.song-category-actions .song-category-secondary:hover,
+.song-category-actions .song-category-secondary:focus-visible {
+  color: var(--coral-dark);
+}
+
+/* Song cards list inside a category once notes are added */
+.song-category-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.song-category-list:empty {
+  display: none;
+}
+
+/* Christmas Theme Refinements */
+.theme-christmas .song-category-panel {
+  border-color: rgba(207, 163, 73, 0.36);
+}
+
+.theme-christmas .song-category-panel:hover {
+  border-color: rgba(207, 163, 73, 0.72);
+}
+
+.theme-christmas .song-category-panel--bollywood .song-category-header {
+  background:
+    radial-gradient(circle at 86% 16%, rgba(240, 215, 148, 0.24), transparent 40%),
+    linear-gradient(150deg, #b52433 0%, #8b1622 65%, #65121c 100%);
+}
+
+.theme-christmas .song-category-panel--hollywood .song-category-header {
+  background:
+    radial-gradient(circle at 86% 16%, rgba(240, 215, 148, 0.22), transparent 40%),
+    linear-gradient(150deg, #1d543f 0%, #123728 65%, #0a2218 100%);
+}
+
+.theme-christmas .song-category-kicker {
+  color: var(--gold-light);
+}
+
+.theme-christmas .song-category-motif {
+  border-color: rgba(240, 215, 148, 0.42);
+  color: var(--gold-light);
+}
+
+.theme-christmas .song-category-tags span {
+  border-color: rgba(207, 163, 73, 0.38);
+  background: #faf5ea;
+}
+
+.theme-christmas .song-category-tray {
+  border-color: rgba(207, 163, 73, 0.56);
+  background: linear-gradient(180deg, #faf5ea 0%, #f3ece0 100%);
+}
+
+.theme-christmas .song-category-tray-icon {
+  border-color: rgba(207, 163, 73, 0.42);
+}
+
+.theme-christmas .notes-filters {
+  border-color: rgba(207, 163, 73, 0.42);
+  background: #f5efe3;
+}
+
+/* Responsive Breakpoints */
+@media (width <= 960px) {
+  .song-notes-categories {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (width <= 680px) {
+  .song-notes-section .notes-filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    width: 100%;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .song-notes-section .notes-filters button {
+    padding: 9px 12px;
+    font-size: 11px;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .song-category-header {
+    padding: 26px 22px 22px;
+  }
+
+  .song-category-body {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  .song-category-tray {
+    padding: 18px;
+  }
+
+  .song-category-tray-copy {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .song-category-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .song-category-actions .song-category-cta {
+    width: 100%;
+  }
+
+  .song-category-actions .song-category-secondary {
+    justify-content: center;
+  }
+}
