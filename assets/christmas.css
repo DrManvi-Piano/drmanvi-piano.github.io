@@ -149,8 +149,22 @@ body.is-christmas {
   stroke-width: 2.2px;
 }
 
-.theme-christmas .logo-accent {
+.theme-christmas .logo-ring {
+  stroke: var(--gold);
+}
+
+.theme-christmas .logo-piano-accent,
+.theme-christmas .logo-key-frame {
+  fill: var(--gold);
+}
+
+.theme-christmas .logo-accent,
+.theme-christmas .logo-note-stroke {
   stroke: var(--gold-light);
+}
+
+.theme-christmas .logo-note-fill {
+  fill: var(--gold-light);
 }
 
 .theme-christmas .brand small {
