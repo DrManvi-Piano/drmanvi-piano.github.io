@@ -1,6 +1,6 @@
 const themeSelect = document.querySelector(".theme-picker select");
 const page = document.querySelector("main");
-const themeStorageKey = "piano-beats-theme-v3";
+const themeStorageKey = "piano-beats-theme-v4";
 const pianoImage = document.querySelector(".piano-image");
 
 function syncThemeExtras(theme) {
