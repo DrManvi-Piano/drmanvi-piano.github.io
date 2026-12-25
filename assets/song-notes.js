@@ -2,12 +2,13 @@
    Song Notes Catalog, Protected Preview & WhatsApp Purchase Controller
    Piano Beats with Dr. Manvi
    - Only a small opening preview of each song is included in page code.
-   - Pricing (₹150/song) appears only inside the WhatsApp Purchase Summary
-     when a visitor chooses to purchase and connect on WhatsApp.
+   - Pricing (configurable per song in USD, e.g. $1.50) appears only inside
+     the WhatsApp Purchase Summary when a visitor chooses to purchase and
+     connect on WhatsApp.
    ========================================================================== */
 (() => {
   const WHATSAPP_NUMBER = "919730175224";
-  const DEFAULT_PRICE_INR = 150;
+  const DEFAULT_PRICE_USD = 1.5;
   const LOGO_SRC = "assets/piano-beats-logo.png";
 
   const SONG_NOTES_CATALOG = [
@@ -18,7 +19,7 @@
       category: "hollywood",
       categoryLabel: "Hollywood Songs",
       pages: 3,
-      priceInr: DEFAULT_PRICE_INR,
+      priceUsd: 1.5,
       badges: ["Key of F", "Notes + Chords"],
       previewLabel: "Verse 1 (Opening Lyrics Preview):",
       previewPageLabel: "Page 1 of 3",
@@ -248,17 +249,30 @@
     syncBodyModalLock();
   }
 
+  function getSongPriceUsd(song) {
+    const val = Number(song.priceUsd);
+    return Number.isFinite(val) && val >= 0 ? val : DEFAULT_PRICE_USD;
+  }
+
+  function formatUsd(amount) {
+    return `$${Number(amount).toFixed(2)}`;
+  }
+
   function updateCheckoutSummary() {
     const chosen = SONG_NOTES_CATALOG.filter((s) => selectedSongIds.has(s.id));
     const count = chosen.length;
-    const total = chosen.reduce((sum, s) => sum + (s.priceInr || DEFAULT_PRICE_INR), 0);
+    const totalCents = chosen.reduce(
+      (sum, s) => sum + Math.round(getSongPriceUsd(s) * 100),
+      0
+    );
+    const totalUsd = totalCents / 100;
 
     if (checkoutCount) {
       checkoutCount.textContent =
         count === 1 ? "1 song selected" : `${count} songs selected`;
     }
     if (checkoutAmount) {
-      checkoutAmount.textContent = `₹${total}`;
+      checkoutAmount.textContent = formatUsd(totalUsd);
     }
 
     if (!checkoutMessage || !checkoutWaLink) return;
@@ -272,11 +286,14 @@
     }
 
     const songNames = chosen
-      .map((s) => `"${s.title}" (${s.categoryLabel})`)
+      .map(
+        (s) =>
+          `"${s.title}" (${s.categoryLabel} - ${formatUsd(getSongPriceUsd(s))})`
+      )
       .join(", ");
     const msg =
       `Hello Dr. Manvi, I would like to purchase the complete piano song notes PDF for: ${songNames}. ` +
-      `Total (${count} ${count === 1 ? "song" : "songs"}): Rs. ${total} (₹${total}). ` +
+      `Total (${count} ${count === 1 ? "song" : "songs"}): ${formatUsd(totalUsd)} USD. ` +
       "Please share the payment details.";
 
     checkoutMessage.textContent = msg;
@@ -299,7 +316,7 @@
 
     checkoutList.innerHTML = SONG_NOTES_CATALOG.map((song) => {
       const checked = selectedSongIds.has(song.id) ? "checked" : "";
-      const price = song.priceInr || DEFAULT_PRICE_INR;
+      const priceLabel = formatUsd(getSongPriceUsd(song));
       return (
         `<label class="song-checkout-item">` +
         `<span class="song-checkout-item-left">` +
@@ -307,7 +324,7 @@
         `<span><strong>${escapeHtml(song.title)}</strong>` +
         `<small>${escapeHtml(song.categoryLabel)} · ${song.pages}-Page PDF</small></span>` +
         `</span>` +
-        `<span class="song-checkout-item-price">₹${price}</span>` +
+        `<span class="song-checkout-item-price">${priceLabel}</span>` +
         `</label>`
       );
     }).join("");
