@@ -55,50 +55,97 @@
 
   // Directory-listed songs available to purchase on WhatsApp (each can be
   // upgraded into SONG_NOTES_CATALOG once its preview PDF is added)
+  function buildDirectorySongs(titles, category, categoryLabel) {
+    return titles.map((title, idx) => ({
+      id:
+        category +
+        "-" +
+        title
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") +
+        "-" +
+        (idx + 1),
+      title,
+      category,
+      categoryLabel,
+      pagesLabel: "Complete PDF Notes",
+      priceUsd: DEFAULT_PRICE_USD,
+      isDirectoryOnly: true
+    }));
+  }
+
+  const HOLLYWOOD_DIRECTORY_SONGS = buildDirectorySongs(
+    [
+      "Bones",
+      "Believer",
+      "Faded",
+      "Jingle Bells",
+      "Memories",
+      "Unstoppable",
+      "Hundred Miles",
+      "Despacito",
+      "Harry Potter",
+      "Cover Me in Sunshine",
+      "Dance Monkey",
+      "Proud of You",
+      "Sunflower",
+      "Mission Impossible",
+      "Santa Claus",
+      "The Final Countdown",
+      "Twinkle Twinkle",
+      "Waka Waka",
+      "Merry Christmas",
+      "Carol of the Bells",
+      "Lavender",
+      "Senorita",
+      "Arabian Nights",
+      "Pirates of the Caribbean",
+      "Happy Birthday",
+      "Raindrops on Roses"
+    ],
+    "hollywood",
+    "Hollywood Songs"
+  );
+
+  const BOLLYWOOD_DIRECTORY_SONGS = buildDirectorySongs(
+    [
+      "Kal Ho Na Ho",
+      "Main Agar Kahoon",
+      "Teri Mitti",
+      "Mere Naam Tu",
+      "Lag Ja Gale",
+      "O Saathi Re",
+      "Rim Jhim Gire Sawan",
+      "Vaaste",
+      "Jeena Yahan Marna Yahan",
+      "Pyar Manga Hai",
+      "Ek Pyar Ka Nagma Hai",
+      "Raata Lambiyaan",
+      "Manike Mage Hithe",
+      "Hum Tum",
+      "Pal Ek Pal",
+      "Pal Pal Dil Ke Paas",
+      "Filhaal",
+      "Roop Tera Mastana",
+      "Pasoori",
+      "Kesariya",
+      "Kaun Tujhe",
+      "Aaye Ho Meri",
+      "Chup Chup Ke",
+      "Namo Namo",
+      "Lehra Do",
+      "Kahin Dur Jab",
+      "Humne Tumse Pyar Kitna"
+    ],
+    "bollywood",
+    "Bollywood Songs"
+  );
+
   const DIRECTORY_SONGS = [
-    "Kal Ho Na Ho",
-    "Main Agar Kahoon",
-    "Teri Mitti",
-    "Mere Naam Tu",
-    "Lag Ja Gale",
-    "O Saathi Re",
-    "Rim Jhim Gire Sawan",
-    "Vaaste",
-    "Jeena Yahan Marna Yahan",
-    "Pyar Manga Hai",
-    "Ek Pyar Ka Nagma Hai",
-    "Raata Lambiyaan",
-    "Manike Mage Hithe",
-    "Hum Tum",
-    "Pal Ek Pal",
-    "Pal Pal Dil Ke Paas",
-    "Filhaal",
-    "Roop Tera Mastana",
-    "Pasoori",
-    "Kesariya",
-    "Kaun Tujhe",
-    "Aaye Ho Meri",
-    "Chup Chup Ke",
-    "Namo Namo",
-    "Lehra Do",
-    "Kahin Dur Jab",
-    "Humne Tumse Pyar Kitna"
-  ].map((title, idx) => ({
-    id:
-      "bollywood-" +
-      title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") +
-      "-" +
-      (idx + 1),
-    title,
-    category: "bollywood",
-    categoryLabel: "Bollywood Songs",
-    pagesLabel: "Complete PDF Notes",
-    priceUsd: DEFAULT_PRICE_USD,
-    isDirectoryOnly: true
-  }));
+    ...HOLLYWOOD_DIRECTORY_SONGS,
+    ...BOLLYWOOD_DIRECTORY_SONGS
+  ];
 
   const ALL_SONGS = [...SONG_NOTES_CATALOG, ...DIRECTORY_SONGS];
 
@@ -255,9 +302,13 @@
     );
   }
 
-  function renderDirectorySection(category, songs) {
+  function renderDirectorySection(category, songs, featuredCount) {
     const categoryLabel =
       category === "bollywood" ? "Bollywood" : "Hollywood";
+    const hasFeatured = featuredCount > 0;
+    const headingText = hasFeatured
+      ? `${songs.length} more ${categoryLabel} songs available`
+      : `${songs.length} ${categoryLabel} songs available`;
     const itemsHtml = songs
       .map((song, idx) => {
         const num = String(idx + 1).padStart(2, "0");
@@ -279,10 +330,10 @@
       .join("");
 
     return (
-      `<div class="song-directory" data-directory="${escapeHtml(category)}">` +
+      `<div class="song-directory${hasFeatured ? " song-directory--after-featured" : ""}" data-directory="${escapeHtml(category)}">` +
       '<div class="song-directory-toolbar">' +
       '<div class="song-directory-heading">' +
-      `<strong>${songs.length} ${categoryLabel} songs available</strong>` +
+      `<strong>${headingText}</strong>` +
       "<span>Select any song to purchase the full PDF on WhatsApp</span>" +
       "</div>" +
       '<label class="song-directory-search">' +
@@ -328,7 +379,7 @@
       }
 
       if (directorySongs.length > 0) {
-        html += renderDirectorySection(cat, directorySongs);
+        html += renderDirectorySection(cat, directorySongs, featuredSongs.length);
       }
 
       listEl.innerHTML = html;
