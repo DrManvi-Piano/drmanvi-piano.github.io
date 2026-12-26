@@ -925,6 +925,248 @@ body.song-modal-open {
   line-height: 1.58;
 }
 
+.song-checkout-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--soft-section);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.song-checkout-more {
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.song-checkout-more summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--soft-section);
+  list-style: none;
+}
+
+.song-checkout-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.song-checkout-more-inner {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.song-checkout-search {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft-section);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+}
+
+.song-checkout-search:focus {
+  border-color: var(--coral);
+  background: var(--paper);
+}
+
+.song-checkout-more-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Song Directory List (e.g., Bollywood Songs 2-Column Catalog) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.song-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.song-directory-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.song-directory-heading strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.song-directory-heading span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.song-directory-search {
+  flex: 0 1 290px;
+  width: 100%;
+}
+
+.song-directory-search input {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft-section);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.song-directory-search input:focus {
+  border-color: var(--coral);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(232, 111, 81, 0.14);
+}
+
+.song-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.song-directory-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--soft-section);
+  border: 1px solid var(--line);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.song-directory-item[hidden] {
+  display: none;
+}
+
+.song-directory-item:hover {
+  background: var(--paper);
+  border-color: var(--coral);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(16, 44, 61, 0.08);
+}
+
+.song-directory-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.song-directory-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--coral-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  flex: none;
+}
+
+.song-directory-info {
+  min-width: 0;
+}
+
+.song-directory-info h4 {
+  margin: 0 0 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--navy);
+}
+
+.song-directory-info p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.song-directory-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.song-directory-buy:hover,
+.song-directory-buy:focus-visible {
+  background: var(--coral-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(16, 44, 61, 0.16);
+  outline: none;
+}
+
+.song-directory-empty {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--soft-section);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
 /* Christmas Theme Refinements */
 .theme-christmas .song-category-panel {
   border-color: rgba(207, 163, 73, 0.4);
@@ -962,6 +1204,20 @@ body.song-modal-open {
   background: linear-gradient(180deg, #faf5ea 0%, #f3ece0 100%);
 }
 
+.theme-christmas .song-directory-item {
+  border-color: rgba(207, 163, 73, 0.42);
+  background: linear-gradient(180deg, #faf6ec 0%, #f4ede0 100%);
+}
+
+.theme-christmas .song-directory-item:hover {
+  background: var(--paper);
+  border-color: rgba(207, 163, 73, 0.85);
+}
+
+.theme-christmas .song-directory-num {
+  border-color: rgba(207, 163, 73, 0.46);
+}
+
 .theme-christmas .song-category-tray-icon {
   border-color: rgba(207, 163, 73, 0.42);
 }
@@ -978,6 +1234,10 @@ body.song-modal-open {
   }
 
   .song-sheet-row {
+    grid-template-columns: 1fr;
+  }
+
+  .song-directory-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1030,6 +1290,24 @@ body.song-modal-open {
 
   .song-purchase-col {
     padding: 18px;
+  }
+
+  .song-directory-search {
+    flex: 1 1 100%;
+  }
+
+  .song-directory-item {
+    padding: 12px 13px;
+    gap: 10px;
+  }
+
+  .song-directory-info h4 {
+    font-size: 15.5px;
+  }
+
+  .song-directory-buy {
+    padding: 8px 12px;
+    font-size: 11.5px;
   }
 
   .song-category-tray {

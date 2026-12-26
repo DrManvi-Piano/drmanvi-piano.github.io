@@ -11,6 +11,7 @@
   const DEFAULT_PRICE_USD = 1.5;
   const LOGO_SRC = "assets/piano-beats-logo.png";
 
+  // Featured songs with live opening lyrics/notes preview + Purchase Column
   const SONG_NOTES_CATALOG = [
     {
       id: "my-heart-will-go-on",
@@ -27,17 +28,17 @@
         {
           chords: "F              C",
           lyrics: "Every night in my dreams",
-          notes:  "F     F     F  F  E  F"
+          notes: "F     F     F  F  E  F"
         },
         {
           chords: "  A#        C",
           lyrics: "I see you I feel you",
-          notes:  "F F E F   G A    G"
+          notes: "F F E F   G A    G"
         },
         {
           chords: "F             C           A#",
           lyrics: "That is how I know you go on",
-          notes:  "F    F  F   F E    F   F  C"
+          notes: "F    F  F   F E    F   F  C"
         }
       ],
       lockedTitle: "Rest of the 3-page PDF is locked",
@@ -51,6 +52,55 @@
       ]
     }
   ];
+
+  // Directory-listed songs available to purchase on WhatsApp (each can be
+  // upgraded into SONG_NOTES_CATALOG once its preview PDF is added)
+  const DIRECTORY_SONGS = [
+    "Kal Ho Na Ho",
+    "Main Agar Kahoon",
+    "Teri Mitti",
+    "Mere Naam Tu",
+    "Lag Ja Gale",
+    "O Saathi Re",
+    "Rim Jhim Gire Sawan",
+    "Vaaste",
+    "Jeena Yahan Marna Yahan",
+    "Pyar Manga Hai",
+    "Ek Pyar Ka Nagma Hai",
+    "Raata Lambiyaan",
+    "Manike Mage Hithe",
+    "Hum Tum",
+    "Pal Ek Pal",
+    "Pal Pal Dil Ke Paas",
+    "Filhaal",
+    "Roop Tera Mastana",
+    "Pasoori",
+    "Kesariya",
+    "Kaun Tujhe",
+    "Aaye Ho Meri",
+    "Chup Chup Ke",
+    "Namo Namo",
+    "Lehra Do",
+    "Kahin Dur Jab",
+    "Humne Tumse Pyar Kitna"
+  ].map((title, idx) => ({
+    id:
+      "bollywood-" +
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") +
+      "-" +
+      (idx + 1),
+    title,
+    category: "bollywood",
+    categoryLabel: "Bollywood Songs",
+    pagesLabel: "Complete PDF Notes",
+    priceUsd: DEFAULT_PRICE_USD,
+    isDirectoryOnly: true
+  }));
+
+  const ALL_SONGS = [...SONG_NOTES_CATALOG, ...DIRECTORY_SONGS];
 
   const filterContainer = document.querySelector(".song-notes-section .notes-filters");
   const categoriesGrid = document.querySelector(".song-notes-categories");
@@ -74,7 +124,7 @@
   const selectedSongIds = new Set();
 
   const WHATSAPP_ICON_SVG =
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
     '<path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>' +
     "</svg>";
 
@@ -91,6 +141,20 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function getSongPriceUsd(song) {
+    const val = Number(song.priceUsd);
+    return Number.isFinite(val) && val >= 0 ? val : DEFAULT_PRICE_USD;
+  }
+
+  function formatUsd(amount) {
+    return `$${Number(amount).toFixed(2)}`;
+  }
+
+  function getSongPagesLabel(song) {
+    if (song.pages) return `${song.pages}-Page PDF`;
+    return song.pagesLabel || "Complete PDF Notes";
   }
 
   function renderSheetPreviewMarkup(song) {
@@ -191,34 +255,114 @@
     );
   }
 
+  function renderDirectorySection(category, songs) {
+    const categoryLabel =
+      category === "bollywood" ? "Bollywood" : "Hollywood";
+    const itemsHtml = songs
+      .map((song, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        return (
+          `<article class="song-directory-item" data-directory-item data-search-text="${escapeHtml(song.title.toLowerCase())}">` +
+          '<div class="song-directory-main">' +
+          `<span class="song-directory-num" aria-hidden="true">${num}</span>` +
+          '<div class="song-directory-info">' +
+          `<h4>${escapeHtml(song.title)}</h4>` +
+          '<p>Western piano notation PDF · Chords &amp; melody</p>' +
+          "</div>" +
+          "</div>" +
+          `<button type="button" class="song-directory-buy" data-purchase-song="${escapeHtml(song.id)}" aria-label="Purchase ${escapeHtml(song.title)} on WhatsApp">` +
+          `${WHATSAPP_ICON_SVG}<span>Purchase</span>` +
+          "</button>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    return (
+      `<div class="song-directory" data-directory="${escapeHtml(category)}">` +
+      '<div class="song-directory-toolbar">' +
+      '<div class="song-directory-heading">' +
+      `<strong>${songs.length} ${categoryLabel} songs available</strong>` +
+      "<span>Select any song to purchase the full PDF on WhatsApp</span>" +
+      "</div>" +
+      '<label class="song-directory-search">' +
+      `<span class="sr-only">Search ${categoryLabel} songs</span>` +
+      `<input type="search" placeholder="Search ${categoryLabel} songs…" data-directory-search="${escapeHtml(category)}" autocomplete="off" />` +
+      "</label>" +
+      "</div>" +
+      `<div class="song-directory-grid" data-directory-grid="${escapeHtml(category)}">${itemsHtml}</div>` +
+      `<p class="song-directory-empty" data-directory-empty="${escapeHtml(category)}" hidden>No matching songs in this list—message Dr. Manvi below to request it!</p>` +
+      "</div>"
+    );
+  }
+
   function renderCatalog() {
-    const counts = { all: SONG_NOTES_CATALOG.length, hollywood: 0, bollywood: 0 };
+    const counts = { all: ALL_SONGS.length, hollywood: 0, bollywood: 0 };
 
     categoryPanels.forEach((panel) => {
       const cat = panel.dataset.category;
       const listEl = panel.querySelector(`[data-category-list="${cat}"]`);
       if (!listEl) return;
 
-      const songs = SONG_NOTES_CATALOG.filter((s) => s.category === cat);
-      counts[cat] = songs.length;
-      panel.classList.toggle("has-songs", songs.length > 0);
+      const featuredSongs = SONG_NOTES_CATALOG.filter((s) => s.category === cat);
+      const directorySongs = DIRECTORY_SONGS.filter((s) => s.category === cat);
+      const totalInCat = featuredSongs.length + directorySongs.length;
 
-      if (songs.length === 0) {
+      counts[cat] = totalInCat;
+      panel.classList.toggle("has-songs", totalInCat > 0);
+
+      if (totalInCat === 0) {
         listEl.innerHTML = "";
         return;
       }
 
-      listEl.innerHTML =
-        '<div class="catalog-columns-bar" aria-hidden="true">' +
-        "<span>Song &amp; Free Opening Preview</span>" +
-        "<span>Purchase Full Notes</span>" +
-        "</div>" +
-        songs.map(renderSongCard).join("");
+      let html = "";
+
+      if (featuredSongs.length > 0) {
+        html +=
+          '<div class="catalog-columns-bar" aria-hidden="true">' +
+          "<span>Song &amp; Free Opening Preview</span>" +
+          "<span>Purchase Full Notes</span>" +
+          "</div>" +
+          featuredSongs.map(renderSongCard).join("");
+      }
+
+      if (directorySongs.length > 0) {
+        html += renderDirectorySection(cat, directorySongs);
+      }
+
+      listEl.innerHTML = html;
     });
 
     Object.entries(counts).forEach(([key, count]) => {
       const badge = filterContainer.querySelector(`[data-filter-count="${key}"]`);
       if (badge) badge.textContent = String(count);
+    });
+
+    bindDirectorySearch();
+  }
+
+  function bindDirectorySearch() {
+    document.querySelectorAll("[data-directory-search]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const cat = input.dataset.directorySearch;
+        const query = input.value.trim().toLowerCase();
+        const grid = document.querySelector(`[data-directory-grid="${cat}"]`);
+        const emptyEl = document.querySelector(`[data-directory-empty="${cat}"]`);
+        if (!grid) return;
+
+        let visibleCount = 0;
+        grid.querySelectorAll("[data-directory-item]").forEach((item) => {
+          const text = item.dataset.searchText || "";
+          const match = !query || text.includes(query);
+          item.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+        }
+      });
     });
   }
 
@@ -249,17 +393,8 @@
     syncBodyModalLock();
   }
 
-  function getSongPriceUsd(song) {
-    const val = Number(song.priceUsd);
-    return Number.isFinite(val) && val >= 0 ? val : DEFAULT_PRICE_USD;
-  }
-
-  function formatUsd(amount) {
-    return `$${Number(amount).toFixed(2)}`;
-  }
-
   function updateCheckoutSummary() {
-    const chosen = SONG_NOTES_CATALOG.filter((s) => selectedSongIds.has(s.id));
+    const chosen = ALL_SONGS.filter((s) => selectedSongIds.has(s.id));
     const count = chosen.length;
     const totalCents = chosen.reduce(
       (sum, s) => sum + Math.round(getSongPriceUsd(s) * 100),
@@ -278,7 +413,8 @@
     if (!checkoutMessage || !checkoutWaLink) return;
 
     if (count === 0) {
-      checkoutMessage.textContent = "Please select at least one song above to continue.";
+      checkoutMessage.textContent =
+        "Please select at least one song above to continue.";
       checkoutWaLink.classList.add("is-disabled");
       checkoutWaLink.setAttribute("aria-disabled", "true");
       checkoutWaLink.setAttribute("href", "#");
@@ -305,29 +441,55 @@
     );
   }
 
-  function openCheckoutModal(songId) {
-    if (!checkoutModal || !checkoutList) return;
-    if (songId) selectedSongIds.add(songId);
-    if (selectedSongIds.size === 0 && SONG_NOTES_CATALOG.length > 0) {
-      selectedSongIds.add(SONG_NOTES_CATALOG[0].id);
+  function renderCheckoutItem(song, checked) {
+    const priceLabel = formatUsd(getSongPriceUsd(song));
+    return (
+      `<label class="song-checkout-item">` +
+      `<span class="song-checkout-item-left">` +
+      `<input type="checkbox" value="${escapeHtml(song.id)}" ${checked ? "checked" : ""} />` +
+      `<span><strong>${escapeHtml(song.title)}</strong>` +
+      `<small>${escapeHtml(song.categoryLabel)} · ${escapeHtml(getSongPagesLabel(song))}</small></span>` +
+      `</span>` +
+      `<span class="song-checkout-item-price">${priceLabel}</span>` +
+      `</label>`
+    );
+  }
+
+  function renderCheckoutLists() {
+    if (!checkoutList) return;
+
+    const selectedSongs = ALL_SONGS.filter((s) => selectedSongIds.has(s.id));
+    const otherSongs = ALL_SONGS.filter((s) => !selectedSongIds.has(s.id));
+
+    let html = "";
+    if (selectedSongs.length > 0) {
+      html += selectedSongs.map((s) => renderCheckoutItem(s, true)).join("");
+    } else {
+      html +=
+        '<p class="song-checkout-empty">No song selected yet. Choose a song below to calculate your total.</p>';
     }
 
-    closePreviewModal();
+    if (otherSongs.length > 0) {
+      html +=
+        '<details class="song-checkout-more">' +
+        `<summary>+ Add more songs to this WhatsApp order (${otherSongs.length} more available)</summary>` +
+        '<div class="song-checkout-more-inner">' +
+        '<input type="search" class="song-checkout-search" placeholder="Filter songs to add…" data-checkout-search autocomplete="off" />' +
+        '<div class="song-checkout-more-list">' +
+        otherSongs
+          .map(
+            (s) =>
+              `<div data-checkout-option data-search-text="${escapeHtml(
+                (s.title + " " + s.categoryLabel).toLowerCase()
+              )}">${renderCheckoutItem(s, false)}</div>`
+          )
+          .join("") +
+        "</div>" +
+        "</div>" +
+        "</details>";
+    }
 
-    checkoutList.innerHTML = SONG_NOTES_CATALOG.map((song) => {
-      const checked = selectedSongIds.has(song.id) ? "checked" : "";
-      const priceLabel = formatUsd(getSongPriceUsd(song));
-      return (
-        `<label class="song-checkout-item">` +
-        `<span class="song-checkout-item-left">` +
-        `<input type="checkbox" value="${escapeHtml(song.id)}" ${checked} />` +
-        `<span><strong>${escapeHtml(song.title)}</strong>` +
-        `<small>${escapeHtml(song.categoryLabel)} · ${song.pages}-Page PDF</small></span>` +
-        `</span>` +
-        `<span class="song-checkout-item-price">${priceLabel}</span>` +
-        `</label>`
-      );
-    }).join("");
+    checkoutList.innerHTML = html;
 
     checkoutList.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
       cb.addEventListener("change", () => {
@@ -336,10 +498,33 @@
         } else {
           selectedSongIds.delete(cb.value);
         }
+        renderCheckoutLists();
         updateCheckoutSummary();
       });
     });
 
+    const modalSearch = checkoutList.querySelector("[data-checkout-search]");
+    if (modalSearch) {
+      modalSearch.addEventListener("input", () => {
+        const q = modalSearch.value.trim().toLowerCase();
+        checkoutList.querySelectorAll("[data-checkout-option]").forEach((opt) => {
+          opt.hidden = Boolean(q) && !(opt.dataset.searchText || "").includes(q);
+        });
+      });
+    }
+  }
+
+  function openCheckoutModal(songId) {
+    if (!checkoutModal || !checkoutList) return;
+    if (songId) {
+      selectedSongIds.clear();
+      selectedSongIds.add(songId);
+    } else if (selectedSongIds.size === 0 && ALL_SONGS.length > 0) {
+      selectedSongIds.add(ALL_SONGS[0].id);
+    }
+
+    closePreviewModal();
+    renderCheckoutLists();
     updateCheckoutSummary();
     checkoutModal.hidden = false;
     document.body.classList.add("song-modal-open");
