@@ -305,26 +305,24 @@
   function renderDirectorySection(category, songs, featuredCount) {
     const categoryLabel =
       category === "bollywood" ? "Bollywood" : "Hollywood";
+    const motif = category === "bollywood" ? "♪" : "♫";
     const hasFeatured = featuredCount > 0;
     const headingText = hasFeatured
-      ? `${songs.length} more ${categoryLabel} songs available`
-      : `${songs.length} ${categoryLabel} songs available`;
+      ? `More ${categoryLabel} songs`
+      : `${categoryLabel} songs`;
     const itemsHtml = songs
-      .map((song, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
+      .map((song) => {
         return (
-          `<article class="song-directory-item" data-directory-item data-search-text="${escapeHtml(song.title.toLowerCase())}">` +
-          '<div class="song-directory-main">' +
-          `<span class="song-directory-num" aria-hidden="true">${num}</span>` +
-          '<div class="song-directory-info">' +
-          `<h4>${escapeHtml(song.title)}</h4>` +
-          '<p>Western piano notation PDF · Chords &amp; melody</p>' +
-          "</div>" +
-          "</div>" +
-          `<button type="button" class="song-directory-buy" data-purchase-song="${escapeHtml(song.id)}" aria-label="Purchase ${escapeHtml(song.title)} on WhatsApp">` +
-          `${WHATSAPP_ICON_SVG}<span>Purchase</span>` +
-          "</button>" +
-          "</article>"
+          `<button type="button" class="song-directory-item" data-directory-item data-purchase-song="${escapeHtml(song.id)}" data-search-text="${escapeHtml(song.title.toLowerCase())}" aria-label="Purchase ${escapeHtml(song.title)} piano notes on WhatsApp">` +
+          '<span class="song-directory-main">' +
+          `<span class="song-directory-num" aria-hidden="true">${motif}</span>` +
+          '<span class="song-directory-info">' +
+          `<strong>${escapeHtml(song.title)}</strong>` +
+          "<small>Western piano notation PDF · Chords &amp; melody</small>" +
+          "</span>" +
+          "</span>" +
+          '<span class="song-directory-arrow" aria-hidden="true">↗</span>' +
+          "</button>"
         );
       })
       .join("");
@@ -334,7 +332,7 @@
       '<div class="song-directory-toolbar">' +
       '<div class="song-directory-heading">' +
       `<strong>${headingText}</strong>` +
-      "<span>Select any song to purchase the full PDF on WhatsApp</span>" +
+      "<span>Click any song to view purchase details &amp; connect on WhatsApp</span>" +
       "</div>" +
       '<label class="song-directory-search">' +
       `<span class="sr-only">Search ${categoryLabel} songs</span>` +
@@ -348,8 +346,6 @@
   }
 
   function renderCatalog() {
-    const counts = { all: ALL_SONGS.length, hollywood: 0, bollywood: 0 };
-
     categoryPanels.forEach((panel) => {
       const cat = panel.dataset.category;
       const listEl = panel.querySelector(`[data-category-list="${cat}"]`);
@@ -359,7 +355,6 @@
       const directorySongs = DIRECTORY_SONGS.filter((s) => s.category === cat);
       const totalInCat = featuredSongs.length + directorySongs.length;
 
-      counts[cat] = totalInCat;
       panel.classList.toggle("has-songs", totalInCat > 0);
 
       if (totalInCat === 0) {
@@ -383,11 +378,6 @@
       }
 
       listEl.innerHTML = html;
-    });
-
-    Object.entries(counts).forEach(([key, count]) => {
-      const badge = filterContainer.querySelector(`[data-filter-count="${key}"]`);
-      if (badge) badge.textContent = String(count);
     });
 
     bindDirectorySearch();
@@ -523,7 +513,7 @@
     if (otherSongs.length > 0) {
       html +=
         '<details class="song-checkout-more">' +
-        `<summary>+ Add more songs to this WhatsApp order (${otherSongs.length} more available)</summary>` +
+        "<summary>+ Add more songs to this WhatsApp order</summary>" +
         '<div class="song-checkout-more-inner">' +
         '<input type="search" class="song-checkout-search" placeholder="Filter songs to add…" data-checkout-search autocomplete="off" />' +
         '<div class="song-checkout-more-list">' +
