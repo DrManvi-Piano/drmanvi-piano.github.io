@@ -1,27 +1,29 @@
 /* ==========================================================================
    Song Notes Catalog, Protected Preview & WhatsApp Purchase Controller
    Piano Beats with Dr. Manvi
-   - Only a small opening preview of each song is included in page code.
+   - Separate side-by-side scrollable columns for Hollywood & Bollywood songs
+     with Scroll Up / Scroll Down controls and live search.
+   - Only a small opening preview of preview-enabled songs is stored in code.
    - Pricing (configurable per song in USD, e.g. $1.50) appears only inside
-     the WhatsApp Purchase Summary when a visitor chooses to purchase and
-     connect on WhatsApp.
+     the WhatsApp Purchase Summary when a visitor clicks to purchase.
    ========================================================================== */
 (() => {
   const WHATSAPP_NUMBER = "919730175224";
   const DEFAULT_PRICE_USD = 1.5;
   const LOGO_SRC = "assets/piano-beats-logo.png";
 
-  // Featured songs with live opening lyrics/notes preview + Purchase Column
-  const SONG_NOTES_CATALOG = [
+  // Songs with a live opening lyrics/notes preview popup
+  const PREVIEW_SONGS = [
     {
       id: "my-heart-will-go-on",
       title: "My Heart Will Go On",
       subtitle: "Titanic Theme · Key of F · 3-Page Complete PDF",
+      listSubtitle: "Titanic Theme · Key of F · Click to preview lyrics & chords",
       category: "hollywood",
       categoryLabel: "Hollywood Songs",
       pages: 3,
       priceUsd: 1.5,
-      badges: ["Key of F", "Notes + Chords"],
+      hasPreview: true,
       previewLabel: "Verse 1 (Opening Lyrics Preview):",
       previewPageLabel: "Page 1 of 3",
       previewPhrases: [
@@ -43,18 +45,12 @@
       ],
       lockedTitle: "Rest of the 3-page PDF is locked",
       lockedCaption:
-        "Opening Music intro, Verse 2, full Chorus (“Near, Far, Wherever you are…”) & complete Chords guide unlock on purchase.",
-      includes: [
-        "Complete <strong>3-page branded PDF</strong> (Music Intro, Full Verses &amp; Chorus)",
-        "Clear letter melody notes aligned with song lyrics",
-        "Full left-hand <strong>Chords guide</strong> (F, C, A#, Dm notes)",
-        "Direct delivery on WhatsApp from Dr. Manvi"
-      ]
+        "Opening Music intro, Verse 2, full Chorus (“Near, Far, Wherever you are…”) & complete Chords guide unlock on purchase."
     }
   ];
 
   // Directory-listed songs available to purchase on WhatsApp (each can be
-  // upgraded into SONG_NOTES_CATALOG once its preview PDF is added)
+  // upgraded into PREVIEW_SONGS once its preview PDF is added)
   function buildDirectorySongs(titles, category, categoryLabel) {
     return titles.map((title, idx) => ({
       id:
@@ -67,11 +63,12 @@
         "-" +
         (idx + 1),
       title,
+      listSubtitle: "Western piano notation PDF · Chords & melody",
       category,
       categoryLabel,
       pagesLabel: "Complete PDF Notes",
       priceUsd: DEFAULT_PRICE_USD,
-      isDirectoryOnly: true
+      hasPreview: false
     }));
   }
 
@@ -142,12 +139,11 @@
     "Bollywood Songs"
   );
 
-  const DIRECTORY_SONGS = [
+  const ALL_SONGS = [
+    ...PREVIEW_SONGS,
     ...HOLLYWOOD_DIRECTORY_SONGS,
     ...BOLLYWOOD_DIRECTORY_SONGS
   ];
-
-  const ALL_SONGS = [...SONG_NOTES_CATALOG, ...DIRECTORY_SONGS];
 
   const filterContainer = document.querySelector(".song-notes-section .notes-filters");
   const categoriesGrid = document.querySelector(".song-notes-categories");
@@ -250,75 +246,30 @@
     );
   }
 
-  function renderSongCard(song) {
-    const extraBadges = (song.badges || [])
-      .map((badge) => `<span class="song-badge">${escapeHtml(badge)}</span>`)
-      .join("");
-
-    const checklistItems = (song.includes || [])
-      .map(
-        (item) =>
-          `<li><span class="purchase-check" aria-hidden="true">✓</span><span>${item}</span></li>`
-      )
-      .join("");
-
-    return (
-      `<article class="song-sheet-row" data-song-id="${escapeHtml(song.id)}">` +
-      '<div class="song-preview-col">' +
-      '<div class="song-meta-head">' +
-      "<div>" +
-      `<h4>${escapeHtml(song.title)}</h4>` +
-      `<p class="song-meta-sub">${escapeHtml(song.subtitle)}</p>` +
-      "</div>" +
-      '<div class="song-badges">' +
-      '<span class="song-badge song-badge--free">Free Preview</span>' +
-      extraBadges +
-      "</div>" +
-      "</div>" +
-      renderSheetPreviewMarkup(song) +
-      '<div class="sheet-preview-footer">' +
-      '<span class="sheet-preview-hint">Showing opening lyrics preview only</span>' +
-      `<button type="button" class="expand-preview-btn" data-expand-song="${escapeHtml(song.id)}">Expand preview <span aria-hidden="true">↗</span></button>` +
-      "</div>" +
-      "</div>" +
-      `<aside class="song-purchase-col" aria-label="Purchase full notes for ${escapeHtml(song.title)}">` +
-      "<div>" +
-      '<div class="purchase-col-kicker"><span aria-hidden="true">✦</span> Purchase Full PDF</div>' +
-      '<div class="purchase-headline-box">' +
-      "<h5>Unlock the Complete Arrangement</h5>" +
-      `<p>Get the full ${song.pages}-page branded PDF sent directly to you by Dr. Manvi on WhatsApp.</p>` +
-      "</div>" +
-      '<p class="purchase-includes-title">Included in the complete PDF:</p>' +
-      `<ul class="purchase-checklist">${checklistItems}</ul>` +
-      "</div>" +
-      "<div>" +
-      `<button type="button" class="purchase-cta-btn" data-purchase-song="${escapeHtml(song.id)}">` +
-      `${WHATSAPP_ICON_SVG}Purchase on WhatsApp` +
-      "</button>" +
-      '<p class="song-whatsapp-note">View total &amp; connect directly with Dr. Manvi on WhatsApp.</p>' +
-      "</div>" +
-      "</aside>" +
-      "</article>"
-    );
-  }
-
-  function renderDirectorySection(category, songs, featuredCount) {
+  function renderScrollableColumn(category, songs) {
     const categoryLabel =
       category === "bollywood" ? "Bollywood" : "Hollywood";
     const motif = category === "bollywood" ? "♪" : "♫";
-    const hasFeatured = featuredCount > 0;
-    const headingText = hasFeatured
-      ? `More ${categoryLabel} songs`
-      : `${categoryLabel} songs`;
+
     const itemsHtml = songs
       .map((song) => {
+        const actionAttr = song.hasPreview
+          ? `data-expand-song="${escapeHtml(song.id)}"`
+          : `data-purchase-song="${escapeHtml(song.id)}"`;
+        const ariaLabel = song.hasPreview
+          ? `Preview and purchase ${song.title} piano notes`
+          : `Purchase ${song.title} piano notes on WhatsApp`;
+        const previewBadge = song.hasPreview
+          ? '<span class="song-badge song-badge--free">Free Preview</span>'
+          : "";
+
         return (
-          `<button type="button" class="song-directory-item" data-directory-item data-purchase-song="${escapeHtml(song.id)}" data-search-text="${escapeHtml(song.title.toLowerCase())}" aria-label="Purchase ${escapeHtml(song.title)} piano notes on WhatsApp">` +
+          `<button type="button" class="song-directory-item${song.hasPreview ? " song-directory-item--featured" : ""}" data-directory-item ${actionAttr} data-search-text="${escapeHtml(song.title.toLowerCase())}" aria-label="${escapeHtml(ariaLabel)}">` +
           '<span class="song-directory-main">' +
           `<span class="song-directory-num" aria-hidden="true">${motif}</span>` +
           '<span class="song-directory-info">' +
-          `<strong>${escapeHtml(song.title)}</strong>` +
-          "<small>Western piano notation PDF · Chords &amp; melody</small>" +
+          `<span class="song-directory-title-row"><strong>${escapeHtml(song.title)}</strong>${previewBadge}</span>` +
+          `<small>${escapeHtml(song.listSubtitle || "Western piano notation PDF · Chords & melody")}</small>` +
           "</span>" +
           "</span>" +
           '<span class="song-directory-arrow" aria-hidden="true">↗</span>' +
@@ -328,59 +279,80 @@
       .join("");
 
     return (
-      `<div class="song-directory${hasFeatured ? " song-directory--after-featured" : ""}" data-directory="${escapeHtml(category)}">` +
+      `<div class="song-directory" data-directory="${escapeHtml(category)}">` +
       '<div class="song-directory-toolbar">' +
-      '<div class="song-directory-heading">' +
-      `<strong>${headingText}</strong>` +
-      "<span>Click any song to view purchase details &amp; connect on WhatsApp</span>" +
-      "</div>" +
       '<label class="song-directory-search">' +
       `<span class="sr-only">Search ${categoryLabel} songs</span>` +
       `<input type="search" placeholder="Search ${categoryLabel} songs…" data-directory-search="${escapeHtml(category)}" autocomplete="off" />` +
       "</label>" +
+      '<span class="song-directory-tip">Click any song to preview or purchase on WhatsApp</span>' +
       "</div>" +
+      '<div class="song-scroll-shell" data-scroll-shell="' + escapeHtml(category) + '">' +
+      `<div class="song-scroll-viewport" data-scroll-viewport="${escapeHtml(category)}" tabindex="0" aria-label="${categoryLabel} songs list">` +
       `<div class="song-directory-grid" data-directory-grid="${escapeHtml(category)}">${itemsHtml}</div>` +
       `<p class="song-directory-empty" data-directory-empty="${escapeHtml(category)}" hidden>No matching songs in this list—message Dr. Manvi below to request it!</p>` +
+      "</div>" +
+      '<div class="song-scroll-fade" aria-hidden="true"></div>' +
+      "</div>" +
+      `<div class="song-scroll-controls" role="group" aria-label="Scroll ${categoryLabel} songs list">` +
+      `<button type="button" class="song-scroll-btn" data-scroll-btn="${escapeHtml(category)}" data-scroll-dir="up" aria-label="Scroll ${categoryLabel} songs up"><span aria-hidden="true">↑</span> Scroll up</button>` +
+      `<button type="button" class="song-scroll-btn song-scroll-btn--primary" data-scroll-btn="${escapeHtml(category)}" data-scroll-dir="down" aria-label="Scroll ${categoryLabel} songs down">Scroll down <span aria-hidden="true">↓</span></button>` +
+      "</div>" +
       "</div>"
     );
   }
 
-  function renderCatalog() {
-    categoryPanels.forEach((panel) => {
-      const cat = panel.dataset.category;
-      const listEl = panel.querySelector(`[data-category-list="${cat}"]`);
-      if (!listEl) return;
+  function syncScrollButtons(category) {
+    const viewport = document.querySelector(`[data-scroll-viewport="${category}"]`);
+    const shell = document.querySelector(`[data-scroll-shell="${category}"]`);
+    const upBtn = document.querySelector(
+      `[data-scroll-btn="${category}"][data-scroll-dir="up"]`
+    );
+    const downBtn = document.querySelector(
+      `[data-scroll-btn="${category}"][data-scroll-dir="down"]`
+    );
+    if (!viewport) return;
 
-      const featuredSongs = SONG_NOTES_CATALOG.filter((s) => s.category === cat);
-      const directorySongs = DIRECTORY_SONGS.filter((s) => s.category === cat);
-      const totalInCat = featuredSongs.length + directorySongs.length;
+    const atTop = viewport.scrollTop <= 2;
+    const atBottom =
+      viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 2;
 
-      panel.classList.toggle("has-songs", totalInCat > 0);
+    if (upBtn) upBtn.disabled = atTop;
+    if (downBtn) downBtn.disabled = atBottom;
+    if (shell) {
+      shell.classList.toggle("is-at-bottom", atBottom);
+    }
+  }
 
-      if (totalInCat === 0) {
-        listEl.innerHTML = "";
-        return;
-      }
-
-      let html = "";
-
-      if (featuredSongs.length > 0) {
-        html +=
-          '<div class="catalog-columns-bar" aria-hidden="true">' +
-          "<span>Song &amp; Free Opening Preview</span>" +
-          "<span>Purchase Full Notes</span>" +
-          "</div>" +
-          featuredSongs.map(renderSongCard).join("");
-      }
-
-      if (directorySongs.length > 0) {
-        html += renderDirectorySection(cat, directorySongs, featuredSongs.length);
-      }
-
-      listEl.innerHTML = html;
+  function bindScrollControls() {
+    document.querySelectorAll("[data-scroll-viewport]").forEach((viewport) => {
+      const cat = viewport.dataset.scrollViewport;
+      viewport.addEventListener("scroll", () => syncScrollButtons(cat), {
+        passive: true
+      });
+      syncScrollButtons(cat);
     });
 
-    bindDirectorySearch();
+    document.querySelectorAll("[data-scroll-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.scrollBtn;
+        const dir = btn.dataset.scrollDir;
+        const viewport = document.querySelector(`[data-scroll-viewport="${cat}"]`);
+        if (!viewport) return;
+
+        const step = Math.max(220, Math.round(viewport.clientHeight * 0.72));
+        viewport.scrollBy({
+          top: dir === "up" ? -step : step,
+          behavior: "smooth"
+        });
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll("[data-scroll-viewport]").forEach((viewport) => {
+        syncScrollButtons(viewport.dataset.scrollViewport);
+      });
+    });
   }
 
   function bindDirectorySearch() {
@@ -390,6 +362,7 @@
         const query = input.value.trim().toLowerCase();
         const grid = document.querySelector(`[data-directory-grid="${cat}"]`);
         const emptyEl = document.querySelector(`[data-directory-empty="${cat}"]`);
+        const viewport = document.querySelector(`[data-scroll-viewport="${cat}"]`);
         if (!grid) return;
 
         let visibleCount = 0;
@@ -403,12 +376,37 @@
         if (emptyEl) {
           emptyEl.hidden = visibleCount > 0;
         }
+        if (viewport) {
+          viewport.scrollTop = 0;
+          syncScrollButtons(cat);
+        }
       });
     });
   }
 
+  function renderCatalog() {
+    categoryPanels.forEach((panel) => {
+      const cat = panel.dataset.category;
+      const listEl = panel.querySelector(`[data-category-list="${cat}"]`);
+      if (!listEl) return;
+
+      const songsInCat = ALL_SONGS.filter((s) => s.category === cat);
+      panel.classList.toggle("has-songs", songsInCat.length > 0);
+
+      if (songsInCat.length === 0) {
+        listEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = renderScrollableColumn(cat, songsInCat);
+    });
+
+    bindDirectorySearch();
+    bindScrollControls();
+  }
+
   function openPreviewModal(songId) {
-    const song = SONG_NOTES_CATALOG.find((s) => s.id === songId);
+    const song = PREVIEW_SONGS.find((s) => s.id === songId);
     if (!song || !previewModal || !previewModalBody) return;
 
     previewModalBody.innerHTML =
@@ -600,6 +598,12 @@
       const shouldShow =
         validFilter === "all" || panel.dataset.category === validFilter;
       panel.hidden = !shouldShow;
+    });
+
+    requestAnimationFrame(() => {
+      document.querySelectorAll("[data-scroll-viewport]").forEach((viewport) => {
+        syncScrollButtons(viewport.dataset.scrollViewport);
+      });
     });
   }
 
